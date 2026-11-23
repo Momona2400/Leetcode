@@ -11,10 +11,11 @@ public:
             prefixsum[i] = prefixsum[i-1]+nums[i];
         }
         for(int i = 0; i < N; i++) {
-            if(um.find((prefixsum[i]%K + K)%K) != um.end()) {
-                count += um[(prefixsum[i]%K + K)%K].size();
+            int x = (prefixsum[i]%K + K)%K;
+            if(um.find(x) != um.end()) {
+                count += um[x].size();
             }
-            um[(prefixsum[i]%K + K)%K].push_back(i);
+            um[x].push_back(i);
         }
         return count;
     }
