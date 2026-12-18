@@ -4,7 +4,7 @@ public:
     vector<vector<int>> prefixsum;
 
     NumMatrix(vector<vector<int>>& matrix) {
-        prefixsum.resize(matrix.size(), matrix[0]);
+        prefixsum = matrix;
         prefixsum[0][0] = matrix[0][0];
         for(int i = 1; i < matrix.size(); i++) {
             prefixsum[i][0] = prefixsum[i-1][0] + matrix[i][0];
